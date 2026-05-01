@@ -88,6 +88,10 @@ your scene.
 
 If Zadig opens, select exactly:
 
+<img width="723" height="314" alt="Screenshot 2026-05-01 184935" src="https://github.com/user-attachments/assets/b4b06f82-6f67-4bcd-83a5-f6730825cebd" />
+
+
+
 ```text
 Interface 0 / MI_00 / OM0530 -> WinUSB
 ```
