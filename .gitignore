@@ -1,0 +1,43 @@
+# Build outputs
+eyetoy-winusb-cpp/build/
+IPUDecoder/IPUDecoder.exe
+IPUDecoder/IPUDecoder_wsl
+*.obj
+*.pdb
+*.ilk
+*.exe
+
+# Large portable dependencies / downloads
+tools/portable-build/
+tools/ffmpeg-*/
+tools/procmon/
+tools/*.zip
+tools/*.7z
+tools/*.exe
+*.zip
+*.7z
+
+# Captures and generated live frames
+archive/
+runtime/
+eyetoy-winusb-cpp/dumps/
+eyetoy-winusb-cpp/obs-bridge/
+eyetoy-winusb-cpp/runtime/
+eyetoy-winusb-cpp/stream-runtime/
+eyetoy-winusb-cpp/*.ts
+eyetoy-winusb-cpp/stream-test-frame.png
+**/dumps/
+**/raw/
+**/payload/
+*.ov519
+*.ipu
+*.m2v
+latest.png
+*.png
+
+# Local diagnostic clutter
+config/camera-settings.json
+*.log
+*.err.txt
+desktop-screenshot.png
+obs-open-screenshot.png
