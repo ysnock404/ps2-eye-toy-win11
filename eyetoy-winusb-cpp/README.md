@@ -107,6 +107,7 @@ Run until `Esc`, `q`, or `Ctrl+C`:
 Useful options:
 
 ```text
+--led-off
 --interface 0
 --alt 4
 --endpoint 0x81

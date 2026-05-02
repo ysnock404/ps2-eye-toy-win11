@@ -6,6 +6,16 @@ $StateDir = Join-Path $Project "runtime"
 $PidFile = Join-Path $StateDir "camera.pid"
 $PipePidFile = Join-Path $StateDir "virtualcam-pipeline.pid"
 $WatchPidFile = Join-Path $StateDir "watchdog.pid"
+$Exe = Join-Path $Project "build\eyetoy_winusb.exe"
+$BuildDir = Join-Path $Project "build"
+$Tools = Join-Path $Root "tools\portable-build"
+
+$env:PATH = @(
+    $BuildDir,
+    (Join-Path $Tools "libusb\VS2022\MS64\dll"),
+    (Join-Path $Tools "opencv\opencv\build\x64\vc16\bin"),
+    $env:PATH
+) -join ';'
 
 foreach ($file in @($WatchPidFile, $PidFile, $PipePidFile)) {
     if (Test-Path $file) {
@@ -34,6 +44,15 @@ $processes = Get-CimInstance Win32_Process |
 foreach ($p in $processes) {
     Stop-Process -Id $p.ProcessId -Force
     Write-Host "Stopped $($p.Name) PID $($p.ProcessId)"
+}
+
+if (Test-Path $Exe) {
+    & $Exe --led-off --quiet
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "EyeToy red LED off command sent."
+    } else {
+        Write-Warning "Could not send EyeToy red LED off command. Unplug/replug the camera if the LED stays on."
+    }
 }
 
 Write-Host "Camera stopped."

@@ -63,6 +63,11 @@ stop-camera.bat   -> red LED off
 If OBS still shows a frozen old frame after the LED turns off, deactivate and
 reactivate the `PS2 EyeToy Camera` source in OBS.
 
+If the LED stays on after `stop-camera.bat`, the process was probably killed
+before Windows let the native cleanup run. Current builds send a second
+`--led-off` USB command from the stop script; if an older build still leaves it
+on, rebuild or unplug/replug the EyeToy once.
+
 ## Black Or White Preview
 
 Make sure the camera is started before opening it in OBS:

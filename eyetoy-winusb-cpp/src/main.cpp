@@ -58,6 +58,7 @@ struct AppOptions {
     bool saveFrames = true;
     bool listOnly = false;
     bool descriptorsOnly = false;
+    bool ledOffOnly = false;
     bool libusbDebug = false;
     bool filterPadding = true;
     eyetoy::LogLevel logLevel = eyetoy::LogLevel::Debug;
@@ -71,6 +72,7 @@ void printUsage() {
         << "Options:\n"
         << "  --list                 Enumerate USB devices and exit\n"
         << "  --descriptors-only     Dump EyeToy descriptors and exit\n"
+        << "  --led-off              Stop OV519 stream path, turn red LED off, and exit\n"
         << "  --vid 0x054c           USB vendor ID\n"
         << "  --pid 0x0155           USB product ID\n"
         << "  --interface 0          Video interface number, usually MI_00\n"
@@ -116,6 +118,8 @@ AppOptions parseArgs(int argc, char** argv) {
             options.listOnly = true;
         } else if (arg == "--descriptors-only") {
             options.descriptorsOnly = true;
+        } else if (arg == "--led-off") {
+            options.ledOffOnly = true;
         } else if (arg == "--vid") {
             options.vid = static_cast<uint16_t>(parseNumber(requireValue(arg)));
         } else if (arg == "--pid") {
@@ -223,6 +227,11 @@ int main(int argc, char** argv) {
         }
 
         if (options.descriptorsOnly) {
+            return 0;
+        }
+
+        if (options.ledOffOnly) {
+            eyetoy::EyetoyInitializer::stopStreaming(*device);
             return 0;
         }
 
