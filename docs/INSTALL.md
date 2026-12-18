@@ -1,5 +1,31 @@
 # Install Guide
 
+## Before you start
+
+Use Windows 11 x64. Extract the entire ZIP into a writable folder, or
+clone the repository. Keep the folder in place after installation.
+
+- For the camera, install OBS Studio in its default location under
+  `C:\Program Files\obs-studio`. Close OBS before registering the device.
+- For a source checkout, use [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022)
+  (2022 or newer). Select **Desktop development with C++** with the MSVC
+  x64 tools, a Windows SDK and **C++ CMake tools for Windows**. The build
+  looks for CMake and Ninja in the old portable layout, Visual Studio, then
+  PATH. Standalone CMake must be at least 3.21.
+- The first build needs Internet access to GitHub release assets. It uses
+  Windows curl and tar to download, verify and extract libusb 1.0.29,
+  OpenCV 4.13.0 and FFmpeg 8.1. Complete local copies are reused.
+
+To verify a fresh checkout from PowerShell without a camera or admin rights:
+
+```powershell
+.\install.bat -BuildOnly
+```
+
+Look for `Build check OK`. This checks that both native programs and FFmpeg
+start. It stops before touching a running stream, registering a camera or
+changing USB drivers. Run the normal installer below when ready.
+
 ## 1. Plug In The EyeToy
 
 Use the Sony/Namtai PS2 EyeToy:

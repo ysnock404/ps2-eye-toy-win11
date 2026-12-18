@@ -22,7 +22,21 @@ Sony EyeToy USB camera Namtai
 
 ## Quick Start
 
-Plug in the EyeToy, then run:
+Use Windows 11 x64 with OBS Studio installed. For a Git clone or GitHub
+**Download ZIP**, install Visual Studio 2022 or newer Build Tools with
+**Desktop development with C++** (MSVC x64, Windows SDK and C++ CMake tools
+for Windows). Extract the project to a writable folder.
+
+The first build downloads about 310 MB of OpenCV, libusb and FFmpeg from
+pinned releases and checks their SHA-256 hashes. The installer creates
+`tools\` itself. You do not need to recreate the folder or install a
+specific standalone CMake version.
+
+To check the build without a camera, driver changes or elevation, run
+`install.bat -BuildOnly` in a terminal. See [installation](docs/INSTALL.md)
+and [build troubleshooting](docs/TROUBLESHOOTING.md#build-failed).
+
+For normal use, plug in the EyeToy, then run:
 
 ```bat
 install.bat
@@ -191,6 +205,8 @@ eyetoy-winusb-cpp/
   build-portable.cmd    native build helper
 
 scripts/
+  Build-EyeToy.ps1
+  Ensure-EyeToyDependency.ps1
   Install-EyeToyCamera.ps1
   Uninstall-EyeToyCamera.ps1
   Uninstall-Ps2EyeToyVirtualCamera.ps1
@@ -204,7 +220,7 @@ config/
   camera-settings.example.json
 
 tools/
-  portable-build/       CMake, Ninja, OpenCV, libusb; Zadig cache if needed
+  portable-build/       OpenCV, libusb, optional portable CMake/Ninja and Zadig
   ffmpeg-*/             FFmpeg
 ```
 

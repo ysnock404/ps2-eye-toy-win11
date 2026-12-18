@@ -267,7 +267,7 @@ function Start-PipelineRuntime {
 
 function Start-CaptureRuntime {
     $args = @(
-        "--out", $RuntimeDir,
+        "--out", ('"' + $RuntimeDir + '"'),
         "--no-save",
         "--no-preview",
         "--quiet",
@@ -276,7 +276,7 @@ function Start-CaptureRuntime {
         "--transfer-count", [string]$TransferCount,
         "--packets-per-transfer", [string]$PacketsPerTransfer,
         "--mpegts", $Url,
-        "--ffmpeg", $FfmpegExe,
+        "--ffmpeg", ('"' + $FfmpegExe + '"'),
         "--stream-fps", [string]$Fps,
         "--mpeg-failure-limit", "90"
     )

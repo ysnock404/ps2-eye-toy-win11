@@ -10,6 +10,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(OpenCV REQUIRED COMPONENTS core imgcodecs imgproc highgui)
 
+if(POLICY CMP0144)
+    cmake_policy(SET CMP0144 NEW)
+endif()
 find_package(libusb CONFIG QUIET)
 if(NOT TARGET libusb::libusb)
     find_package(libusb-1.0 CONFIG QUIET)

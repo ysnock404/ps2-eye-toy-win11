@@ -1,5 +1,25 @@
 # Troubleshooting
 
+## Build failed
+
+Use a fresh checkout of the latest version and run `install.bat -BuildOnly`
+from a terminal. Check the first error above any final "Build failed" line.
+
+- **'C:\Program' is not recognized or Missing portable CMake** — older
+  scripts relied on a private tools directory. Update the whole project,
+  including `scripts\` and `eyetoy-winusb-cpp\build-portable.cmd`.
+- **Missing compiler, CMake or Ninja** — follow the [build prerequisites](INSTALL.md#before-you-start).
+  Installing CMake alone does not install the compiler or Windows SDK.
+- **Download or SHA-256 error** — check access to the release URL printed
+  by the installer. Retry from a trusted connection. Do not disable the hash
+  check. For an incomplete manually created dependency directory, rename
+  just the folder named in the error and retry.
+- **Generator mismatch or an old CMake cache** — build from a new checkout.
+  Keep the original folder if a camera is already registered from it.
+- **Cannot run a native tool** — check that its matching OpenCV and libusb
+  DLLs are beside it. Rebuild with `eyetoy-winusb-cpp\build-portable.cmd`.
+  For a prebuilt package, install the x64 Visual C++ Redistributable.
+
 ## OBS Does Not Show The Camera
 
 Run:

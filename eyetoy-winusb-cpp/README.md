@@ -37,14 +37,11 @@ not a standard JPEG stream.
 
 ## Build
 
-This workspace already has a portable tool layout prepared under:
-
-```text
-..\tools\portable-build\
-```
-
-It contains CMake 4.3.2, Ninja 1.13.2, OpenCV 4.13.0, libusb 1.0.29,
-and Zadig 2.9. Use the helper scripts from this directory:
+See the [Windows build prerequisites](../docs/INSTALL.md#before-you-start).
+From the repository root, `install.bat -BuildOnly` prepares and checks the
+native binaries and FFmpeg. From this directory, `build-portable.cmd` builds
+just the native tools in `build\`. It reuses existing dependencies or
+fetches verified OpenCV and libusb archives on first use.
 
 ```powershell
 .\build-portable.cmd
@@ -54,12 +51,12 @@ and Zadig 2.9. Use the helper scripts from this directory:
 .\run-eyetoy.cmd --frames 300 --out dumps --trace
 ```
 
-Recommended dependency path on Windows:
+Alternative developer build with vcpkg (use a separate build directory):
 
 ```powershell
 vcpkg install --triplet x64-windows
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake"
-cmake --build build --config Release
+cmake -S . -B out -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake"
+cmake --build out --config Release
 ```
 
 Manual dependency path:

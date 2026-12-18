@@ -93,7 +93,7 @@ if (Test-Path $ImageConfigPath) {
 $watchArgs = @(
     "-NoProfile",
     "-ExecutionPolicy", "Bypass",
-    "-File", $WatcherScript,
+    "-File", ('"' + $WatcherScript + '"'),
     "-Fps", [string]$Fps,
     "-Width", [string]$Width,
     "-Height", [string]$Height,

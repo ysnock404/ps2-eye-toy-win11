@@ -117,9 +117,10 @@ tools/portable-build/
 tools/ffmpeg-8.1-essentials_build/
 ```
 
-Without these folders, users must install/provide CMake, Ninja, OpenCV, libusb,
-FFmpeg, and Visual Studio Build Tools. Zadig is intentionally downloaded by the
-installer only if the user needs it.
+These caches are optional for a source checkout. With the
+[build prerequisites](INSTALL.md#before-you-start), the installer downloads
+missing OpenCV, libusb and FFmpeg packages and verifies their SHA-256 hashes.
+Zadig is downloaded separately only if needed.
 
 ## License
 
@@ -127,6 +128,16 @@ Pick a project license before publishing publicly. Also check bundled
 third-party source/tool licenses before uploading a release ZIP.
 
 ## Smoke Test
+
+With the C++ workload and its bundled CMake tools installed, run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-CleanBuild.ps1
+```
+
+This runs `install.bat -BuildOnly` twice in a temporary folder with spaces
+in its name. It checks a clean source build and reuse of the cached files
+without requiring a camera or a global CMake/Ninja installation.
 
 Run:
 

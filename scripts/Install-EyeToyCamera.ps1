@@ -1,11 +1,11 @@
+param([switch]$BuildOnly)
+
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Project = Join-Path $Root "eyetoy-winusb-cpp"
-$Tools = Join-Path $Root "tools\portable-build"
 $Exe = Join-Path $Project "build\eyetoy_winusb.exe"
 $WriterExe = Join-Path $Project "build\obs_virtualcam_writer.exe"
-$Zadig = Join-Path $Tools "zadig-2.9.exe"
 $FfmpegExe = Join-Path $Root "tools\ffmpeg-8.1-essentials_build\bin\ffmpeg.exe"
 $Ps2CameraClsid = "HKLM:\SOFTWARE\Classes\CLSID\{59B0D49F-2A5E-4D7A-B252-36FA4A0D14E7}"
 $Ps2CameraInstaller = Join-Path $Root "scripts\Install-Ps2EyeToyVirtualCamera.ps1"
@@ -46,8 +46,18 @@ if (-not (Test-Path $Exe) -or -not (Test-Path $WriterExe)) {
     Write-Host "Native tools already exist."
 }
 
-if (-not (Test-Path $FfmpegExe)) {
-    throw "Missing ffmpeg.exe: $FfmpegExe"
+& "$PSScriptRoot\Ensure-EyeToyDependency.ps1" -Name FFmpeg
+
+# Fail on missing runtime DLLs before stopping a stream or requesting elevation.
+foreach ($Tool in @($Exe, $WriterExe)) {
+    & $Tool --help | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Cannot run $Tool (exit $LASTEXITCODE). See docs\TROUBLESHOOTING.md." }
+}
+& $FfmpegExe -version | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Cannot run $FfmpegExe (exit $LASTEXITCODE)." }
+if ($BuildOnly) {
+    Write-Host "Build check OK. No driver or camera registration changes were made."
+    return
 }
 
 if (Test-Path $StopScript) {
